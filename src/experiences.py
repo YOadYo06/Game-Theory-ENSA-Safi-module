@@ -1,19 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-experiences.py — protocoles d'expérience du Projet 1.
-
-Rôle associé : Testeur / Expérimentateur (S1–S4), puis rotation.
-Toutes les expériences fixent une graine (reproductibilité) et plafonnent leurs
-paramètres coûteux (nombre de jeux, taille maximale).
-
-Fonctions fournies (extraits opérationnels) :
-  - jeu_aleatoire(m, n, seed)            : un jeu m x n à graine fixée ;
-  - protocole_jeux_aleatoires(...)       : 20 jeux, nb d'équilibres + temps de calcul ;
-  - meilleure_reponse_cournot(...)       : itération des meilleures réponses (contraction 1/2).
-Protocole « 5 énoncés x 2 modèles Ollama » : `protocole_agent_ollama` (nécessite Ollama).
-
-Usage : `python -m src.experiences`  (import relatif : ne pas lancer `python src/experiences.py`).
-"""
 from __future__ import annotations
 
 import time
