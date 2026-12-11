@@ -1,0 +1,207 @@
+% =====================================================================
+%  Mini-rapport — Semaine 5 (S5)
+%  Projet 1 : Solveur de Nash m x n et duopoles (Cournot, Bertrand)
+%  Groupe 1 — Théorie des Jeux et Systèmes Multi-Agents — ENSA Safi
+%  Compilation : pdflatex S5_mini_rapport.tex   (2 passes)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\geometry{margin=2.1cm}
+\hypersetup{colorlinks=true, linkcolor=ensablue, urlcolor=ensablue}
+
+\definecolor{ensablue}{RGB}{0,58,112}
+\definecolor{ensagray}{RGB}{90,90,90}
+\definecolor{okgreen}{RGB}{0,128,0}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{ensablue}}
+  {\thesection.}{0.5em}{}
+  [\vspace{-3pt}{\color{ensablue}\rule{\linewidth}{0.7pt}}]
+\titlespacing*{\section}{0pt}{13pt}{6pt}
+
+\setlist[itemize]{itemsep=2pt,topsep=3pt,parsep=0pt,leftmargin=1.3em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ensagray}Projet 1 --- Groupe 1}
+\fancyhead[R]{\small\color{ensagray}S5 --- Mini-rapport}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ensablue}\leaders\hrule height \headrulewidth\hfill}}
+
+\begin{document}
+
+% ============================ PAGE DE GARDE ============================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+
+\includegraphics[width=11cm]{logo_ensa.png}\par
+\vspace{0.5cm}
+{\color{ensablue}\rule{0.7\linewidth}{0.6pt}}\par
+
+\vspace{1.8cm}
+
+{\Huge\bfseries\color{ensablue} Mini-rapport --- Semaine 5 (S5)\par}
+
+\vspace{0.7cm}
+{\LARGE Expériences\par}
+
+\vspace{1.4cm}
+{\large Projet 1 --- Solveur de Nash $m \times n$\\[2pt]
+et duopoles (Cournot, Bertrand)\par}
+
+\vspace{2.2cm}
+{\large
+Groupe 1 : ACHTOUK Fatine, ADIL Youness, BELHIMER Ikram, BOULHAIL Hiba\par
+\vspace{0.5cm}
+Module : Théorie des Jeux et Systèmes Multi-Agents --- ENSA Safi\par
+\vspace{0.5cm}
+Professeur : Abdelilah JRAIFI --- Année universitaire 2026-2027\par}
+
+\vfill
+{\large\bfseries 17 décembre 2026\par}
+\vspace{0.4cm}
+\end{titlepage}
+
+% ============================ CORPS ============================
+\section{Objectif de la semaine}
+
+Exécuter le \textbf{protocole d'expérience complet} : d'une part la complexité du solveur sur
+des jeux aléatoires (graines fixées), d'autre part la qualité de l'agent sur un banc d'énoncés
+avec \emph{deux} modèles locaux.
+
+\begin{table}[h]
+\centering
+\caption{Bilan des attendus de la semaine 5}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{}p{4.7cm} >{\raggedright\arraybackslash}X c@{}}
+\toprule
+\textbf{Attendu (guide)} & \textbf{Réalisation} & \textbf{État} \\
+\midrule
+Protocole exécuté (graines, deux modèles)
+  & 20 jeux par taille + 5 énoncés $\times$ 2 modèles
+  & \textcolor{okgreen}{\checkmark} \\
+Tableaux de résultats
+  & \texttt{exp\_jeux.csv}, \texttt{exp\_agent.csv}, \texttt{fig\_exp\_jeux.png}
+  & \textcolor{okgreen}{\checkmark} \\
+Tests unitaires au vert
+  & \texttt{python -m pytest -q}
+  & \textcolor{okgreen}{\checkmark} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Travail réalisé, par rôle}
+
+\begin{itemize}
+  \item \textbf{Testeur / Expérimentateur (ex-agent) --- Fatine.} Analyse des écarts entre
+  théorie et résultats mesurés.
+  \item \textbf{Chef de projet (ex-théorie) --- Youness.} Banc d'essai 5 énoncés $\times$ 2
+  modèles, \texttt{exp\_agent.csv}.
+  \item \textbf{Développeur agent (ex-Quant) --- Ikram.} 20 jeux aléatoires, \texttt{exp\_jeux.csv}
+  + figure.
+  \item \textbf{Quant / Python (ex-Testeur) --- Hiba.} Notebook 03 et tests de reproductibilité.
+\end{itemize}
+
+\section{Expérience 1 --- 20 jeux aléatoires par taille}
+
+\begin{table}[h]
+\centering
+\caption{Nombre d'équilibres et temps de calcul (20 jeux, graines fixées)}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}c c >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Taille $m\times n$} & \textbf{Équilibres (moy.)} & \textbf{Temps moyen} \\
+\midrule
+$2\times2$ & $1{,}10$ & $\approx 0{,}9$ ms \\
+$3\times3$ & $1{,}60$ & $\approx 5{,}0$ ms \\
+$4\times4$ & $2{,}10$ & $\approx 15{,}4$ ms \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Le nombre d'équilibres et le temps de calcul \textbf{croissent avec la taille} : c'est la
+signature de l'énumération des supports, dont le coût est en
+$\sum_k \binom{m}{k}\binom{n}{k}$. D'où le plafond $8\times8$ appliqué aux outils.
+
+\section{Expérience 2 --- Banc d'essai de l'agent (5 énoncés $\times$ 2 modèles)}
+
+\begin{table}[h]
+\centering
+\caption{Comportement des modèles locaux (Ollama)}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l c c c c c@{}}
+\toprule
+\textbf{Modèle} & \textbf{Appels} & \textbf{Outil pertinent} & \textbf{Arguments corrects}
+& \textbf{« CHOIX : »} & \textbf{Durée moy.} \\
+\midrule
+\texttt{llama3.1}   & 5/5 & 4/5 & 4/4 & 0/5 & $70{,}1$ s \\
+\texttt{llama3.2:3b}& 5/5 & 4/5 & 3/4 & 0/5 & $37{,}8$ s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Trois enseignements : \textbf{(i)} sur-appel --- sur l'énoncé conceptuel (qui n'appelle aucun
+outil), les deux modèles appellent quand même, \texttt{llama3.1} allant jusqu'à \emph{inventer}
+des matrices ; \textbf{(ii)} le solveur reste \emph{robuste} et renvoie proprement
+\texttt{\{"erreur": ...\}} sur les entrées mal formées ; \textbf{(iii)} aucune réponse
+n'explicite sa décision (« CHOIX : »), donc la traçabilité passe par la relecture des arguments.
+
+\section{Livrables et vérifications}
+
+\begin{itemize}
+  \item \texttt{docs/rapport/exp\_jeux.csv} + \texttt{fig\_exp\_jeux.png}.
+  \item \texttt{docs/rapport/exp\_agent.csv} (les deux modèles).
+  \item \texttt{notebooks/03\_experiences.ipynb} exécuté.
+\end{itemize}
+
+\section{Écarts à la théorie}
+
+La théorie garantit l'\emph{existence} d'un équilibre (Nash, 1950) ; l'expérience confirme
+qu'on en trouve \emph{toujours} au moins un. L'écart notable n'est pas dans le calcul mais dans
+la \textbf{traduction de l'énoncé} par le LLM : le solveur ne se trompe pas, c'est l'interface
+en langage naturel qui est fragile.
+
+\section{Gantt réalisé}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.98\textwidth]{gantt_realise.png}
+\caption{Gantt réalisé après la phase d'expériences.}
+\end{figure}
+
+\section{Plan de la semaine suivante (S6)}
+
+\begin{itemize}
+  \item Finaliser le code et verrouiller la suite de tests (25 tests).
+  \item Rédiger le rapport à 80 \%, table des matières incluse.
+\end{itemize}
+
+\section{État du dépôt Git (commits de la semaine)}
+
+\begin{itemize}
+  \item \texttt{[Youness] Protocole agent 5 énoncés $\times$ 2 modèles + exp\_agent.csv}
+  \item \texttt{[Ikram] 20 jeux aléatoires : exp\_jeux.csv + figure}
+  \item \texttt{[Hiba] Notebook 03 expériences + tests de reproductibilité}
+  \item \texttt{[Fatine] Section Résultats + analyse des écarts}
+\end{itemize}
+
+\end{document}
