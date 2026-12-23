@@ -1,0 +1,186 @@
+% =====================================================================
+%  Mini-rapport — Semaine 6 (S6)
+%  Projet 1 : Solveur de Nash m x n et duopoles (Cournot, Bertrand)
+%  Groupe 1 — Théorie des Jeux et Systèmes Multi-Agents — ENSA Safi
+%  Compilation : pdflatex S6_mini_rapport.tex   (2 passes)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\geometry{margin=2.1cm}
+\hypersetup{colorlinks=true, linkcolor=ensablue, urlcolor=ensablue}
+
+\definecolor{ensablue}{RGB}{0,58,112}
+\definecolor{ensagray}{RGB}{90,90,90}
+\definecolor{okgreen}{RGB}{0,128,0}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{ensablue}}
+  {\thesection.}{0.5em}{}
+  [\vspace{-3pt}{\color{ensablue}\rule{\linewidth}{0.7pt}}]
+\titlespacing*{\section}{0pt}{13pt}{6pt}
+
+\setlist[itemize]{itemsep=2pt,topsep=3pt,parsep=0pt,leftmargin=1.3em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ensagray}Projet 1 --- Groupe 1}
+\fancyhead[R]{\small\color{ensagray}S6 --- Mini-rapport}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ensablue}\leaders\hrule height \headrulewidth\hfill}}
+
+\begin{document}
+
+% ============================ PAGE DE GARDE ============================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+
+\includegraphics[width=11cm]{logo_ensa.png}\par
+\vspace{0.5cm}
+{\color{ensablue}\rule{0.7\linewidth}{0.6pt}}\par
+
+\vspace{1.8cm}
+
+{\Huge\bfseries\color{ensablue} Mini-rapport --- Semaine 6 (S6)\par}
+
+\vspace{0.7cm}
+{\LARGE Tests et rédaction\par}
+
+\vspace{1.4cm}
+{\large Projet 1 --- Solveur de Nash $m \times n$\\[2pt]
+et duopoles (Cournot, Bertrand)\par}
+
+\vspace{2.2cm}
+{\large
+Groupe 1 : ACHTOUK Fatine, ADIL Youness, BELHIMER Ikram, BOULHAIL Hiba\par
+\vspace{0.5cm}
+Module : Théorie des Jeux et Systèmes Multi-Agents --- ENSA Safi\par
+\vspace{0.5cm}
+Professeur : Abdelilah JRAIFI --- Année universitaire 2026-2027\par}
+
+\vfill
+{\large\bfseries 24 décembre 2026\par}
+\vspace{0.4cm}
+\end{titlepage}
+
+% ============================ CORPS ============================
+\section{Objectif de la semaine}
+
+Finaliser le code et rédiger \textbf{80 \% du rapport} (avec le Gantt), en verrouillant la
+suite de tests.
+
+\begin{table}[h]
+\centering
+\caption{Bilan des attendus de la semaine 6}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{}p{4.7cm} >{\raggedright\arraybackslash}X c@{}}
+\toprule
+\textbf{Attendu (guide)} & \textbf{Réalisation} & \textbf{État} \\
+\midrule
+Code finalisé
+  & \texttt{src/} nettoyé, agents finalisés, \texttt{README} complet
+  & \textcolor{okgreen}{\checkmark} \\
+Rapport à 80 \% avec Gantt
+  & \texttt{docs/rapport/rapport.tex} + PDF compilé (2 passes, table des matières)
+  & \textcolor{okgreen}{\checkmark} \\
+Suite de tests complète
+  & \texttt{python -m pytest -q} $\rightarrow$ \textbf{25 tests} au vert
+  & \textcolor{okgreen}{\checkmark} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Travail réalisé, par rôle}
+
+\begin{itemize}
+  \item \textbf{Chef de projet (ex-Théorie) --- Fatine.} Tient le rapport : relecture, table des
+  matières, Gantt inclus, compilation PDF.
+  \item \textbf{Testeur (ex-agent) --- Hiba.} Verrouille la suite de tests (cas d'erreur,
+  plafonds, propriétés).
+  \item \textbf{Développeur agent (ex-Quant) --- Ikram.} Nettoie le code mathématique
+  (\texttt{jeux.py}, \texttt{experiences.py}) : docstrings, conventions $A$/$B$.
+  \item \textbf{Quant (ex-Testeur) --- Youness.} Finalise les agents et rédige le \texttt{README}.
+\end{itemize}
+
+\section{La suite de tests (25 tests)}
+
+\begin{table}[h]
+\centering
+\caption{Couverture de la suite de tests}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}p{5.4cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Famille de tests} & \textbf{Ce qui est vérifié} \\
+\midrule
+Jeux du cours & Dilemme, bataille des sexes, pierre-feuille-ciseaux \\
+Propriété \texttt{est\_nash} & Toute solution candidate passe la non-déviation \\
+Cas d'erreur & Tailles incompatibles, plafonds $8\times8$ et $20$ firmes \\
+Outils sans LLM & \texttt{.invoke()}, matrices en chaîne JSON, \texttt{StructuredTool} \\
+Reproductibilité & Même graine $\Rightarrow$ même résultat \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Aucun test n'effectue d'\textbf{appel réseau} : la suite tourne hors ligne et reste donc
+déterministe.
+
+\section{Livrables et vérifications}
+
+\begin{itemize}
+  \item \texttt{python -m pytest -q} $\rightarrow$ \textbf{25 passed}.
+  \item \texttt{docs/rapport/rapport.pdf} : compile avec sa table des matières, aucun texte
+  « À COMPLÉTER ».
+  \item \texttt{README.md} : installation et commandes complètes.
+\end{itemize}
+
+\section{Difficultés et écarts}
+
+\begin{itemize}
+  \item \textbf{Compilation LaTeX.} La table des matières nécessite \emph{deux} passes
+  \texttt{pdflatex} ; les fichiers intermédiaires sont exclus du dépôt.
+  \item Aucun écart de planning : la phase de tests et de rédaction suit le Gantt prévisionnel.
+\end{itemize}
+
+\section{Gantt réalisé}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.98\textwidth]{gantt_realise.png}
+\caption{Gantt réalisé en fin de phase de rédaction.}
+\end{figure}
+
+\section{Plan de la semaine suivante (S7)}
+
+\begin{itemize}
+  \item Remettre le rapport final (avec Gantt) et le code.
+  \item Faire le \textbf{bilan du Gantt réalisé} et des écarts prévu/réalisé.
+\end{itemize}
+
+\section{État du dépôt Git (commits de la semaine)}
+
+\begin{itemize}
+  \item \texttt{[Fatine] Rapport 80\% avec table des matières et Gantt}
+  \item \texttt{[Youness] README + finalisation des agents}
+  \item \texttt{[Ikram] Nettoyage du code : docstrings, conventions A/B}
+  \item \texttt{[Hiba] Tests finaux : 25 tests pytest verts}
+\end{itemize}
+
+\end{document}
