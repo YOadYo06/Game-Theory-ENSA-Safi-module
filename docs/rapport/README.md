@@ -106,3 +106,55 @@ Les expériences sur les agents sont indépendantes de ce script et sont documen
 Les diagrammes de Gantt prévisionnel et réalisé, ainsi que leurs fichiers CSV sources, sont disponibles dans le dossier `docs/gantt/`.
 
 Ils permettent de suivre l'avancement du projet, la répartition des tâches et la rotation des rôles entre les membres du groupe.
+
+
+## 7. Validation finale des données (S7)
+
+La vérification finale a été réalisée le 26 décembre 2026
+afin de contrôler la cohérence des données expérimentales
+avec les résultats présentés dans le rapport.
+
+### 7.1. Vérification des tests
+
+La suite complète des tests a été exécutée avec pytest.
+
+```text
+32 passed in 2.42s
+```
+
+### 7.2. Vérification des jeux aléatoires
+
+Les résultats ont été recalculés à partir du fichier
+`exp_jeux.csv` avec Pandas.
+
+| Taille | Jeux | Équilibres moyens | Maximum | Temps moyen (ms) |
+|---|---:|---:|---:|---:|
+| 2x2 | 20 | 1,10 | 3 | 0,90 |
+| 3x3 | 20 | 1,60 | 3 | 4,87 |
+| 4x4 | 20 | 2,10 | 7 | 15,35 |
+
+Les 60 observations sont présentes et les valeurs calculées
+correspondent aux résultats du rapport.
+
+### 7.3. Vérification des expériences sur les agents
+
+| Modèle | Essais | Appels d'outils | Durée moyenne (s) |
+|---|---:|---:|---:|
+| llama3.1 | 5 | 5 | 70,09 |
+| llama3.2:3b | 5 | 5 | 37,83 |
+
+Les 10 observations sont présentes dans le fichier
+`exp_agent.csv`.
+
+Les résultats ont été vérifiés à partir des données
+enregistrées, sans relancer les modèles Ollama.
+L'analyse détaillée des arguments des outils reste
+disponible dans le notebook des expériences.
+
+### 7.4. Bilan final
+
+Les tests et les données expérimentales ont été vérifiés.
+Les valeurs numériques contrôlées correspondent au rapport.
+
+Le nombre de tests indiqué dans le rapport final doit
+être actualisé de 25 à 32.
